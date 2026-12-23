@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "CORE_V2_2/**"
+      - "CORE_V2_2_Projeto_Completo.zip"
       - ".github/workflows/android-apk.yml"
 
 jobs:
@@ -12,6 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Extract project archive if supplied
+        run: |
+          if [ -f CORE_V2_2_Projeto_Completo.zip ]; then
+            unzip -o CORE_V2_2_Projeto_Completo.zip
+          fi
+          test -f CORE_V2_2/android/app/build.gradle
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
